@@ -6,6 +6,24 @@ Welcome to the **FYP-SDIP** repository, a Final Year Project focused on **Stream
 
 The project leverages **Apache Kafka** for stream ingestion and **Apache Spark** for processing, with additional tools for data pipeline orchestration and monitoring. It serves as a proof-of-concept for real-time data workflows, applicable to use cases such as IoT, financial transactions, or log analytics.
 
+
+#
+
+## System Architecture
+
+```text
++-----------------------+       +---------------------+       +--------------------------+       +---------------------+
+|  Data Sources /       |       |   Apache Kafka      |       |  Apache Spark Streaming  |       |  Output / Sink      |
+|  Python Simulator     | ----> |   Message Broker    | ----> |  (Scala StreamProcessor) | ----> |  Console / Storage  |
+|  (scripts/producer.py)|       |   (Port 9092)       |       |  (Windowed Analytics)    |       |  / Downstream DB    |
++-----------------------+       +---------------------+       +--------------------------+       +---------------------+
+                                          ^
+                                          |
+                                +---------------------+
+                                |  Apache Zookeeper   |
+                                |  (Port 2181)        |
+                                +---------------------+
+```
 ## Features
 
 * **Real-Time Data Ingestion:** Seamlessly ingests high-velocity data streams using Apache Kafka.
